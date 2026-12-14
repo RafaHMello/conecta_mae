@@ -274,45 +274,57 @@
   function ligaAudio(p, campo) {
     var b = document.getElementById('gravar'), st = document.getElementById('audio-status'), seguir = document.getElementById('seguir');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { b.parentNode.style.display = 'none'; return; }
-    var rec = null, partes = [], t0 = 0, tim = null;
+    // Grava em trechos de 20 s e já manda cada trecho para transcrever; ao parar, só falta o último.
+    var stream = null, rec = null, gravando = false, t0 = 0, tim = null, corte = null, textos = [], pendentes = [], falhou = false;
+    function trecho() {
+      var partes = [], n = textos.length; textos.push('');
+      rec = new MediaRecorder(stream);
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) partes.push(e.data); };
+      rec.onstop = function () {
+        var blob = new Blob(partes, { type: rec.mimeType || 'audio/webm' });
+        if (blob.size >= 1500) pendentes.push(transcreve(blob).then(function (t) { textos[n] = t; }, function () { falhou = true; }));
+        if (gravando) trecho(); else fim();
+      };
+      rec.start(1000);
+      corte = setTimeout(function () { if (rec.state === 'recording') rec.stop(); }, 20000);
+    }
+    function transcreve(blob) {
+      return fetch(API_AUDIO, { method: 'POST', headers: { 'Content-Type': blob.type || 'audio/webm' }, body: blob })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j.ok) throw new Error(j.motivo || 'erro'); return j.texto || ''; });
+    }
     b.onclick = function () {
-      if (rec && rec.state === 'recording') { rec.stop(); return; }
-      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-        partes = []; rec = new MediaRecorder(stream);
-        rec.ondataavailable = function (e) { if (e.data && e.data.size) partes.push(e.data); };
-        rec.onstop = function () {
-          stream.getTracks().forEach(function (t) { t.stop(); }); clearInterval(tim);
-          b.classList.remove('gravando'); b.innerHTML = '🎙️ Responder por áudio'; seguir.disabled = false;
-          envia(new Blob(partes, { type: rec.mimeType || 'audio/webm' }));
-        };
-        rec.start(1000); t0 = Date.now(); seguir.disabled = true;
+      if (gravando) { gravando = false; clearTimeout(corte); clearInterval(tim); if (rec.state === 'recording') rec.stop(); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        stream = s; gravando = true; textos = []; pendentes = []; falhou = false; t0 = Date.now(); seguir.disabled = true;
         b.classList.add('gravando'); b.innerHTML = '■ Parar e transcrever';
+        trecho();
         tim = setInterval(function () {
-          var s = Math.floor((Date.now() - t0) / 1000);
-          st.textContent = 'Gravando… ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + ' (até 5 min)';
-          if (s >= 300) rec.stop();
+          var x = Math.floor((Date.now() - t0) / 1000);
+          st.textContent = 'Gravando… ' + Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2) + ' (até 5 min)';
+          if (x >= 300) b.onclick();
         }, 500);
       }).catch(function () {
         st.textContent = 'Não consegui acessar o microfone. Libere o microfone no navegador ou escreva a resposta.';
       });
     };
-    function envia(blob) {
-      if (blob.size < 1500) { st.textContent = 'O áudio ficou curto demais. Tente de novo.'; return; }
-      b.disabled = true; st.textContent = 'Transcrevendo o seu áudio… leva alguns segundos. Pode esperar aqui.';
-      fetch(API_AUDIO, { method: 'POST', headers: { 'Content-Type': blob.type || 'audio/webm' }, body: blob })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          b.disabled = false;
-          if (!j.ok || !j.texto) { st.textContent = j.motivo === 'limite' ? 'Muitos áudios em pouco tempo. Espere um pouco ou escreva a resposta.' : 'Não consegui entender o áudio. Tente de novo ou escreva.'; return; }
-          var noCampo = document.body.contains(campo);
-          var atual = noCampo ? campo.value.trim() : String(est.r[p.id] || '').trim();
-          var novo = atual ? atual + '\n\n' + j.texto : j.texto;
-          if (noCampo) { campo.value = novo; st.textContent = 'Pronto! Confira o texto e ajuste o que precisar.'; }
-          else { est.r[p.id] = novo; guarda(); parcial(); }
-        })
-        .catch(function () { b.disabled = false; st.textContent = 'Não consegui enviar o áudio. Confira a internet e tente de novo.'; });
+    function fim() {
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      b.classList.remove('gravando'); b.innerHTML = '🎙️ Responder por áudio'; b.disabled = true; seguir.disabled = false;
+      st.textContent = 'Finalizando a transcrição…';
+      Promise.all(pendentes).then(function () {
+        b.disabled = false;
+        var texto = textos.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+        if (!texto) { st.textContent = falhou ? 'Não consegui transcrever agora. Tente de novo ou escreva a resposta.' : 'Não consegui entender o áudio. Tente de novo ou escreva.'; return; }
+        var noCampo = document.body.contains(campo);
+        var atual = noCampo ? campo.value.trim() : String(est.r[p.id] || '').trim();
+        var novo = atual ? atual + '\n\n' + texto : texto;
+        if (noCampo) { campo.value = novo; st.textContent = falhou ? 'Parte do áudio não foi transcrita. Confira o texto.' : 'Pronto! Confira o texto e ajuste o que precisar.'; }
+        else { est.r[p.id] = novo; guarda(); parcial(); }
+      });
     }
   }
+
   function proximoIndice() {
     var p = passos[est.i];
     var desvio = p.depois ? p.depois(est.r[p.id], est.r) : null;
