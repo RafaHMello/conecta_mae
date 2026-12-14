@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Briefing do Perfil Pronto | Raissa Arruda</title>
+<meta name="description" content="Conte sobre você e o seu trabalho para a Raissa montar as entregas do seu Perfil Pronto.">
+<meta property="og:title" content="Briefing do Perfil Pronto">
+<meta property="og:description" content="Conte sobre você e o seu trabalho para a Raissa montar as entregas do seu Perfil Pronto.">
+<meta name="theme-color" content="#0B0A0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../formularios-base/form.css?v=2">
+</head>
+<body class="escuro">
+<div class="barra"><i></i></div>
+<header class="topo sempre-escuro">
+  <div class="marca"><img class="logo" src="../formularios-base/logo-topo.png" alt="Perfil Pronto"></div>
+  <div class="cont"></div>
+</header>
+<main id="form" aria-live="polite"></main>
+<footer class="rodape">
+  <button class="navbtn" id="voltar" hidden>← Voltar</button>
+  <span class="salvo" id="salvo"></span>
+</footer>
+<script>
+window.FORM = {
+  id: 'perfil-pronto',
+  identificacao: ['email', 'instagram'],
+  passos: [
+    { id: 'capa_inicio', tipo: 'capa', rotulo: 'Briefing do Perfil Pronto', bloco: 'Boas-vindas',
+      titulo: 'Agora eu quero <em>conhecer você</em>.',
+      apoio: 'Suas respostas são a base de tudo o que vou criar para o seu perfil: bio, posts de apresentação, conteúdos e calendário.\n\nSão 6 blocos curtos. Responda com calma e do seu jeito, como se estivesse conversando comigo. Se precisar parar, suas respostas ficam guardadas neste aparelho e você continua depois.',
+      botao: 'Começar' },
+
+    { id: 'email', tipo: 'email', obrigatoria: true, prefill: 'email', rotulo: 'Antes de começar',
+      titulo: 'Qual é o e-mail que você usou na compra?',
+      apoio: 'É por ele que eu ligo as suas respostas à sua compra.', placeholder: 'seuemail@exemplo.com' },
+    { id: 'instagram', tipo: 'instagram', obrigatoria: true, prefill: 'instagram', rotulo: 'Antes de começar',
+      titulo: 'E qual é o @ do Instagram que vamos trabalhar?' },
+
+    { id: 'bloco1', tipo: 'capa', bloco: 'Bloco 1 de 6', rotulo: 'Bloco 1 de 6', titulo: 'Quero <em>conhecer você!</em>', botao: 'Só se for agora!' },
+    { id: 'apresentacao', tipo: 'texto', rotulo: 'Bloco 1 · Quero conhecer você',
+      titulo: 'Como você se apresenta profissionalmente hoje?',
+      apoio: 'Coloque sua profissão, especialidade e qualquer título que considere importante.' },
+    { id: 'local_atendimento', tipo: 'texto', rotulo: 'Bloco 1 · Quero conhecer você',
+      titulo: 'Onde você mora e onde atende?',
+      apoio: 'Conte também se o atendimento é presencial, online ou os dois.' },
+    { id: 'fora_do_trabalho', tipo: 'texto', rotulo: 'Bloco 1 · Quero conhecer você',
+      titulo: 'Me conte um pouco sobre você fora do trabalho.',
+      apoio: 'O que faz parte da sua vida e você gostaria que aparecesse na sua apresentação? Pode falar sobre maternidade, família, cidade, hobbies, rotina, alguma característica sua ou qualquer coisa que ajude alguém a conhecer a pessoa por trás da profissional.' },
+    { id: 'personalidade', tipo: 'texto', rotulo: 'Bloco 1 · Quero conhecer você',
+      titulo: 'Qual parte da sua personalidade você sente que aparece muito no seu jeito de trabalhar?',
+      apoio: 'Não pense no que “fica bonito no Instagram”. Pense no que suas clientes provavelmente diriam sobre você.' },
+
+    { id: 'bloco2', tipo: 'capa', bloco: 'Bloco 2 de 6', rotulo: 'Bloco 2 de 6', titulo: 'Sua <em>história profissional</em>', botao: 'Vamos lá!' },
+    { id: 'formacao', tipo: 'texto', rotulo: 'Bloco 2 · Sua história profissional',
+      titulo: 'Qual é a sua formação profissional?',
+      apoio: 'Inclua graduação, especializações, pós-graduações, certificações e formações que realmente tenham relação com o trabalho que você oferece hoje.' },
+    { id: 'tempo_experiencias', tipo: 'texto', rotulo: 'Bloco 2 · Sua história profissional',
+      titulo: 'Há quanto tempo você trabalha nessa área e quais experiências mais contribuíram para a profissional que você é hoje?' },
+    { id: 'por_que_escolheu', tipo: 'texto', rotulo: 'Bloco 2 · Sua história profissional',
+      titulo: 'Por que você escolheu trabalhar com isso?',
+      apoio: 'Quero a história de verdade. Teve algum acontecimento, experiência pessoal, maternidade, paciente, dificuldade ou momento específico que te levou para essa profissão ou para essa especialidade?' },
+    { id: 'experiencia_pessoal', tipo: 'texto', rotulo: 'Bloco 2 · Sua história profissional',
+      titulo: 'Existe alguma experiência pessoal que mudou a maneira como você atende hoje?',
+      apoio: 'Pode ser algo que viveu, uma dificuldade, uma descoberta, uma mudança de rota ou até algo que percebeu ao longo dos atendimentos.' },
+    { id: 'orgulho', tipo: 'texto', rotulo: 'Bloco 2 · Sua história profissional',
+      titulo: 'Quando você olha para a sua trajetória, do que mais se orgulha profissionalmente?' },
+
+    { id: 'bloco3', tipo: 'capa', bloco: 'Bloco 3 de 6', rotulo: 'Bloco 3 de 6', titulo: 'O <em>propósito</em> por trás do seu perfil', botao: 'Ufa! Vamos!' },
+    { id: 'papel_instagram', tipo: 'texto', rotulo: 'Bloco 3 · O propósito por trás do seu perfil',
+      titulo: 'Além de conseguir clientes, o que você quer que o seu Instagram faça pelo seu trabalho?' },
+    { id: 'mae_entender', tipo: 'texto', rotulo: 'Bloco 3 · O propósito por trás do seu perfil',
+      titulo: 'Quando uma mãe começa a acompanhar você, o que você gostaria que ela passasse a entender, perceber ou fazer diferente?' },
+    { id: 'referencia', tipo: 'texto', rotulo: 'Bloco 3 · O propósito por trás do seu perfil',
+      titulo: 'Se você pudesse ser reconhecida como referência por UMA coisa dentro da sua área, qual seria?',
+      apoio: 'Tente ser específica. “Ser referência em nutrição” ainda é amplo. O que exatamente você quer que associem ao seu nome? Tente fazer uma frase só, não um textão, rs.' },
+    { id: 'ideia_repete', tipo: 'texto', rotulo: 'Bloco 3 · O propósito por trás do seu perfil',
+      titulo: 'Existe alguma ideia que você repete muito no seu trabalho e gostaria que as pessoas lembrassem quando pensassem em você?',
+      apoio: 'Pode ser uma frase sua, uma crença profissional ou algo que você sempre explica para suas clientes.' },
+    { id: 'crenca_diferente', tipo: 'texto', rotulo: 'Bloco 3 · O propósito por trás do seu perfil',
+      titulo: 'Tem alguma coisa em que você acredita profissionalmente e que percebe que é diferente do que costuma ser falado na sua área?' },
+
+    { id: 'bloco4', tipo: 'capa', bloco: 'Bloco 4 de 6', rotulo: 'Bloco 4 de 6', titulo: 'A mãe que precisa <em>encontrar você</em>', botao: 'Opa!' },
+    { id: 'tipo_mae', tipo: 'texto', rotulo: 'Bloco 4 · A mãe que precisa encontrar você',
+      titulo: 'Que tipo de mãe você mais atende ou gostaria de atender?',
+      apoio: 'Não responda apenas idade e cidade. Quero entender em que momento da maternidade ela está e o que está acontecendo na vida dela quando procura você.' },
+    { id: 'antes_chegar', tipo: 'texto', rotulo: 'Bloco 4 · A mãe que precisa encontrar você',
+      titulo: 'O que normalmente aconteceu antes dessa mãe chegar até você?' },
+    { id: 'primeiro_contato', tipo: 'texto', rotulo: 'Bloco 4 · A mãe que precisa encontrar você',
+      titulo: 'O que ela costuma dizer quando entra em contato pela primeira vez?',
+      apoio: 'Se conseguir, escreva frases reais que você já ouviu de clientes.' },
+    { id: 'tentando_resolver', tipo: 'texto', rotulo: 'Bloco 4 · A mãe que precisa encontrar você',
+      titulo: 'O que ela está tentando resolver naquele momento?' },
+    { id: 'duvidas_antes', tipo: 'texto', rotulo: 'Bloco 4 · A mãe que precisa encontrar você',
+      titulo: 'Quais dúvidas essa mãe costuma ter antes de contratar você?' },
+    { id: 'nao_indicado', tipo: 'texto', rotulo: 'Bloco 4 · A mãe que precisa encontrar você',
+      titulo: 'Existe algum tipo de cliente para quem o seu trabalho NÃO é indicado?',
+      apoio: 'Isso também me ajuda a deixar a comunicação específica.' },
+
+    { id: 'bloco5', tipo: 'capa', bloco: 'Bloco 5 de 6', rotulo: 'Bloco 5 de 6', titulo: 'Agora me conte <em>o que você vende</em>', botao: 'Conto agora!' },
+    { id: 'servicos', tipo: 'texto', rotulo: 'Bloco 5 · O que você vende',
+      titulo: 'Quais serviços ou produtos você oferece atualmente?',
+      apoio: 'Liste todos, como se você estivesse falando com uma amiga. Não precisa explicar agora.' },
+    { id: 'servico_destaque', tipo: 'texto', rotulo: 'Bloco 5 · O que você vende',
+      titulo: 'Qual desses serviços você mais quer destacar no seu perfil agora?' },
+    { id: 'explica_servicos', tipo: 'texto', rotulo: 'Bloco 5 · O que você vende',
+      titulo: 'Para cada serviço que deseja divulgar, me explique com suas palavras: o que é, para quem é e o que acontece durante esse serviço.' },
+    { id: 'o_que_muda', tipo: 'texto', rotulo: 'Bloco 5 · O que você vende',
+      titulo: 'O que muda para a cliente depois de passar pelo seu atendimento?',
+      apoio: 'Evite promessas. Quero entender quais mudanças você observa na prática.' },
+    { id: 'diferencial', tipo: 'texto', rotulo: 'Bloco 5 · O que você vende',
+      titulo: 'Existe alguma característica do seu atendimento que você considera diferente?',
+      apoio: 'Pode ser seu método, duração, acompanhamento, forma de avaliar, materiais, suporte, abordagem ou maneira de conduzir o processo.' },
+    { id: 'contratacao', tipo: 'texto', rotulo: 'Bloco 5 · O que você vende',
+      titulo: 'Como funciona a contratação?',
+      apoio: 'Conte o caminho completo: a pessoa chama no WhatsApp, passa por triagem, agenda consulta, preenche formulário, faz reunião, recebe material etc.' },
+    { id: 'duracao_formato', tipo: 'texto', rotulo: 'Bloco 5 · O que você vende',
+      titulo: 'O atendimento tem duração definida? É consulta única, acompanhamento, pacote ou outro formato?' },
+    { id: 'info_duvida', tipo: 'texto', rotulo: 'Bloco 5 · O que você vende',
+      titulo: 'Existe alguma informação importante sobre o serviço que costuma gerar dúvida e que você gostaria que já estivesse clara para quem chega ao perfil?' },
+
+    { id: 'bloco6', tipo: 'capa', bloco: 'Bloco 6 de 6', rotulo: 'Bloco 6 de 6 · o último!', titulo: 'Autoridade <em>sem virar currículo</em>', botao: 'Me sinto pronta!' },
+    { id: 'escondido', tipo: 'texto', rotulo: 'Bloco 6 · Autoridade sem virar currículo',
+      titulo: 'Tem alguma informação sobre você ou sobre o seu trabalho que você sente que hoje está escondida no seu Instagram e deveria aparecer mais?' },
+    { id: 'nao_destacar', tipo: 'texto', rotulo: 'Bloco 6 · Autoridade sem virar currículo',
+      titulo: 'Existe alguma coisa que você NÃO quer que eu destaque na sua apresentação?' },
+    { id: 'palavras_preservar', tipo: 'texto', rotulo: 'Bloco 6 · Autoridade sem virar currículo',
+      titulo: 'Tem alguma palavra, expressão ou jeito de falar que é muito seu e que gostaria que eu preservasse no texto?' }
+  ],
+  finais: {
+    padrao: { rotulo: 'Respostas enviadas', titulo: 'Obrigada por participar!',
+      html: '<p class="apoio">Pronto, mulher! Recebemos suas respostas. Obrigada por dedicar esse tempo para contar sobre você, seu trabalho e o que precisa aparecer no seu perfil. Tudo o que você respondeu aqui vai servir de base para a construção das suas entregas.</p>' +
+        '<ul class="fim-lista">' +
+        '<li><b>Agora começa a minha parte</b>Suas entregas ficarão prontas em até 15 dias. Assim que cada uma delas for liberada, nosso suporte vai avisar você.</li>' +
+        '<li><b>Onde encontrar</b>Você vai encontrar tudo organizado dentro da própria plataforma, nos módulos do Perfil Pronto.</li>' +
+        '</ul>' +
+        '<p class="apoio">Agora pode deixar com a gente. Nos vemos em breve com seu perfil tomando forma!</p>' }
+  }
+};
+</script>
+<script src="../formularios-base/form.js?v=2"></script>
+</body>
+</html>

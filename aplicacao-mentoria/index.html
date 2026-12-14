@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aplicação · Mentoria Conecta Mães PRO | Raissa Arruda</title>
+<meta name="description" content="Aplicação para a Mentoria Conecta Mães PRO: uma sessão individual para analisar o seu negócio no digital e traçar um plano para vender com consistência.">
+<meta property="og:title" content="Mentoria Conecta Mães PRO · Aplicação">
+<meta property="og:description" content="Uma sessão individual para analisar o seu negócio no digital e traçar um plano para vender com consistência.">
+<meta property="og:image" content="https://lp.maedoconteudo.com.br/formularios-base/raissa-mini.jpg">
+<meta name="theme-color" content="#0B0A0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../formularios-base/form.css?v=2">
+</head>
+<body class="escuro">
+<div class="barra"><i></i></div>
+<header class="topo">
+  <div class="marca"><img class="avatar" src="../formularios-base/raissa-mini.jpg" alt=""><span class="txt">Raissa Arruda<small>Mentoria Conecta Mães PRO</small></span></div>
+  <div class="cont"></div>
+</header>
+<main id="form" aria-live="polite"></main>
+<footer class="rodape">
+  <button class="navbtn" id="voltar" hidden>← Voltar</button>
+  <span class="salvo" id="salvo"></span>
+</footer>
+<script>
+var R = 'Mentoria Conecta Mães PRO';
+window.FORM = {
+  id: 'mentoria-conecta-maes-pro',
+  pixel: '783977150128056',
+  identificacao: ['instagram', 'email', 'whatsapp'],
+  passos: [
+    { id: 'boas_vindas', tipo: 'capa', rotulo: R, bloco: 'Aplicação',
+      hero: { img: '../formularios-base/raissa-mini.jpg', nome: 'Raissa Arruda', sub: 'Mãe do Conteúdo' },
+      titulo: 'Seja bem-vinda ao processo de inscrição para a <em>Mentoria Conecta Mães PRO!</em>',
+      apoio: 'Nesta sessão individual, vamos analisar o seu negócio no digital e traçar um plano estratégico para que você se posicione de forma autêntica através dos posts e cresça vendendo com consistência.\n\n<strong>⚠️ Atenção:</strong> só preencha se você realmente está comprometida em levar o seu negócio para o próximo nível e deseja um plano estruturado para vender de forma autêntica no digital.',
+      botao: 'Quero me inscrever' },
+    { id: 'compromisso', tipo: 'escolha', obrigatoria: true,
+      titulo: 'O quanto você está comprometida com isso?',
+      opcoes: ['Muito comprometida', 'Não é pra mim'],
+      depois: function (v) { return v === 'Não é pra mim' ? 'FIM:nao_e_pra_mim' : null; } },
+    { id: 'nome', tipo: 'curto', obrigatoria: true, autocomplete: 'given-name',
+      titulo: 'Como você gosta de ser chamada?', placeholder: 'Seu nome' },
+    { id: 'instagram', tipo: 'instagram', obrigatoria: true,
+      titulo: 'Qual é o seu @ no Instagram, para que eu possa avaliar o seu perfil?' },
+    { id: 'email', tipo: 'email', obrigatoria: true,
+      titulo: 'Qual é o seu melhor e-mail?', placeholder: 'seuemail@exemplo.com' },
+    { id: 'atuacao', tipo: 'curto', obrigatoria: true,
+      titulo: 'Como você atua profissionalmente?', placeholder: 'Ex.: nutricionista materno-infantil' },
+    { id: 'faturamento', tipo: 'escolha', obrigatoria: true,
+      titulo: 'Agora preciso saber um pouco mais sobre você e o seu negócio. Qual é o seu faturamento mensal?',
+      opcoes: ['Até R$1.000', 'De R$1.000 a R$5.000', 'De R$5.000 a R$10.000', 'De R$10.000 a R$15.000', 'Acima de R$15.000'] },
+    { id: 'whatsapp', tipo: 'tel', obrigatoria: true,
+      aviso: '<strong>Importante!</strong> Para que a minha equipe consiga entrar em contato para avisar sobre a sua aprovação, preciso do seu número.',
+      titulo: 'Qual é o seu WhatsApp com DDD?', placeholder: '(11) 91234-5678' },
+    { id: 'por_que_agora', tipo: 'texto', obrigatoria: true,
+      titulo: 'Por que agora é o melhor momento para entrar em uma mentoria e crescer através do seu propósito usando o seu conhecimento?' },
+    { id: 'momento_digital', tipo: 'escolha', obrigatoria: true,
+      titulo: 'Qual das respostas abaixo representa melhor o seu momento atual no mercado digital?',
+      opcoes: ['Atuo vendendo meus serviços', 'Atuo vendendo serviços e infoproduto', 'Atuo vendendo produtos físicos', 'Atuo apenas vendendo infoproduto', 'Quero começar a vender infoprodutos'] },
+    { id: 'como_vende', tipo: 'escolha', obrigatoria: true,
+      titulo: 'Agora me fala um pouco mais sobre o seu modelo de negócio atual. Como você faz as suas vendas?',
+      opcoes: ['Faço vendas através de indicação', 'Indicação e Instagram', 'Faço vendas através de captação própria (Google Ads e outros)', 'Ainda não faço vendas, mas quero'] },
+    { id: 'resultados', tipo: 'texto', obrigatoria: true,
+      titulo: 'Quais resultados você tem ou gerou com o seu negócio?' },
+    { id: 'produtos', tipo: 'texto', obrigatoria: true,
+      titulo: 'Resumidamente, quais produtos você oferta?' },
+    { id: 'expectativa_6_meses', tipo: 'texto', obrigatoria: true,
+      titulo: 'Quais resultados você espera alcançar na mentoria da Raissa em 6 meses?' },
+    { id: 'desafios', tipo: 'texto', obrigatoria: true,
+      titulo: 'Quais são os principais desafios que você vem enfrentando hoje no seu negócio?',
+      apoio: 'O que você acha que está te travando e impedindo de alcançar o sucesso pessoal e profissional que você tanto deseja?' },
+    { id: 'disposta_investir', tipo: 'escolha', obrigatoria: true,
+      titulo: 'Você está disposta a investir para acelerar os resultados do seu negócio?',
+      opcoes: ['Sim. Estou disposta a investir para viver do meu propósito e acelerar meus resultados nos próximos meses', 'Não. Prefiro continuar tentando sozinha'] },
+    { id: 'quanto_investir', tipo: 'escolha', obrigatoria: true,
+      mostrarSe: function (r) { return /^Sim/.test(r.disposta_investir || ''); },
+      titulo: 'Quanto você está disposta a investir para acelerar os seus resultados?',
+      apoio: 'Considere o valor total do investimento, mesmo que seja parcelado.',
+      opcoes: ['Até R$1.000', 'De R$1.000 a R$5.000', 'De R$5.000 a R$10.000', 'Mais de R$10.000'] },
+    { id: 'por_que_raissa', tipo: 'texto', obrigatoria: true, rotulo: 'Última, prometo!',
+      titulo: 'Por que você escolheu a Raissa para ser a sua mentora?' }
+  ],
+  escolheFinal: function (r) { return /^Não/.test(r.disposta_investir || '') ? 'sem_investimento' : 'padrao'; },
+  aoConcluir: function (r, px) {
+    px('SubmitApplication', { content_name: R });
+    if (/^Sim/.test(r.disposta_investir || '')) px('Lead', { content_name: R });
+  },
+  finais: {
+    padrao: { rotulo: 'Aplicação confirmada', titulo: 'Tudo certo com a sua <em>aplicação!</em>',
+      html: '<p class="apoio">Veja o que acontece a seguir:</p><ul class="fim-lista">' +
+        '<li><b>1. Análise das suas respostas</b>Em até 48 horas vamos analisar a sua aplicação. Se você tiver o perfil certo para a Mentoria Conecta Mães PRO, vamos entrar em contato para agendar a sua sessão.</li>' +
+        '<li><b>2. Contato pelo WhatsApp</b>Se aprovarmos a sua aplicação, vamos chamar você no WhatsApp para agendar um horário diretamente com você.</li>' +
+        '</ul>' },
+    sem_investimento: { rotulo: 'Aplicação recebida', titulo: 'Obrigada pela sinceridade!',
+      html: '<p class="apoio">Recebemos as suas respostas. A Mentoria Conecta Mães PRO é um acompanhamento com investimento, então neste momento ela pode não ser o melhor caminho para você.\n\nSe isso mudar, é só preencher a aplicação de novo. Enquanto isso, continue acompanhando os conteúdos da Raissa no Instagram.</p>' },
+    nao_e_pra_mim: { rotulo: 'Tudo bem!', titulo: 'Obrigada por chegar até aqui.',
+      html: '<p class="apoio">A mentoria é para quem está pronta para levar o negócio para o próximo nível agora. Se esse momento chegar, as portas estão abertas: é só voltar a esta página e preencher a aplicação.</p>' }
+  }
+};
+</script>
+<script src="../formularios-base/form.js?v=2"></script>
+</body>
+</html>
