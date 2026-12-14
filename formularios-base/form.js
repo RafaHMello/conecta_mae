@@ -189,7 +189,8 @@
         return '<button type="button" class="opcao' + (v === o ? ' marcada' : '') + '" data-v="' + k + '"><span class="tecla">' + String.fromCharCode(65 + k) + '</span><span>' + o + '</span></button>';
       }).join('') + '</div>';
     } else if (p.tipo === 'texto') {
-      h += '<textarea class="campo" id="campo" placeholder="' + (p.placeholder || 'Escreva aqui…') + '"></textarea>';
+      h += '<textarea class="campo" id="campo" placeholder="' + (p.placeholder || (F.audio ? 'Escreva aqui ou responda por áudio…' : 'Escreva aqui…')) + '"></textarea>';
+      if (F.audio) h += '<div class="audio"><button type="button" class="btn-audio" id="gravar">🎙️ Responder por áudio</button><span class="audio-status" id="audio-status"></span></div>';
     } else if (p.tipo === 'instagram') {
       h += '<div class="prefixo"><span>@</span><input class="campo" id="campo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="seuperfil"></div>';
     } else {
@@ -211,6 +212,7 @@
       campo.addEventListener('input', function () { campo.classList.remove('invalido'); document.getElementById('erro').textContent = ''; });
       if (!('ontouchstart' in window)) setTimeout(function () { campo.focus(); }, 60);
       document.getElementById('seguir').onclick = function () { responde(campo.value); };
+      if (F.audio && p.tipo === 'texto') ligaAudio(p, campo);
     } else {
       Array.prototype.forEach.call(document.querySelectorAll('.opcao'), function (b) {
         b.onclick = function () {
@@ -231,7 +233,85 @@
     }
     var v = limpa(p, valor);
     if (v === '' || v == null) delete est.r[p.id]; else est.r[p.id] = v;
+    if (p.recuperar) return recupera(avanca);
     avanca();
+  }
+
+  // ---------- respostas anteriores (mesmo e-mail e mesmo @) ----------
+  function recupera(seguir) {
+    var chave = (est.r.email || '') + '|' + (est.r.instagram || '');
+    if (!est.r.email || !est.r.instagram || est.checado === chave) return seguir();
+    est.checado = chave; guarda();
+    fetch(API + '/recuperar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ formulario: F.id, email: est.r.email, instagram: est.r.instagram, sessao: est.sessao }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.encontrado) return seguir();
+        var quando = new Date(j.quando).toLocaleDateString('pt-BR');
+        document.body.classList.remove('escuro');
+        tela('<div class="rotulo">Que bom te ver de novo</div><h2>Encontramos respostas suas de ' + quando + '</h2>' +
+          '<p class="apoio">Você já tinha respondido ' + j.respondidas + ' pergunta' + (j.respondidas > 1 ? 's' : '') + ' com este e-mail e este @' +
+          (j.completo ? ' e enviado o briefing' : '') + '. Quer puxar essas respostas para revisar e completar?</p>' +
+          '<div class="acoes"><button class="btn" id="puxar">Puxar minhas respostas</button><button class="link" id="zero">Responder do zero</button></div>');
+        document.getElementById('zero').onclick = seguir;
+        document.getElementById('puxar').onclick = function () {
+          var atual = { email: est.r.email, instagram: est.r.instagram }, ant = j.respostas || {};
+          passos.forEach(function (q) { if (q.tipo !== 'capa' && ant[q.id] != null && ant[q.id] !== '') est.r[q.id] = ant[q.id]; });
+          est.r.email = atual.email; est.r.instagram = atual.instagram;
+          if (!j.completo) est.sessao = j.sessao; // continua a mesma resposta; se já tinha enviado, vira uma versão nova
+          var k = est.i + 1;
+          while (k < passos.length && (passos[k].tipo === 'capa' || est.r[passos[k].id] != null)) k++;
+          if (k >= passos.length) k = est.i + 1;
+          est.hist.push(est.i); est.i = k; guarda(); parcial(); mostraPasso();
+          if (elSalvo) elSalvo.textContent = 'Respostas anteriores carregadas';
+        };
+      })
+      .catch(function () { seguir(); });
+  }
+
+  // ---------- resposta por áudio ----------
+  var API_AUDIO = API.replace(/formulario$/, 'audio');
+  function ligaAudio(p, campo) {
+    var b = document.getElementById('gravar'), st = document.getElementById('audio-status'), seguir = document.getElementById('seguir');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { b.parentNode.style.display = 'none'; return; }
+    var rec = null, partes = [], t0 = 0, tim = null;
+    b.onclick = function () {
+      if (rec && rec.state === 'recording') { rec.stop(); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        partes = []; rec = new MediaRecorder(stream);
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) partes.push(e.data); };
+        rec.onstop = function () {
+          stream.getTracks().forEach(function (t) { t.stop(); }); clearInterval(tim);
+          b.classList.remove('gravando'); b.innerHTML = '🎙️ Responder por áudio'; seguir.disabled = false;
+          envia(new Blob(partes, { type: rec.mimeType || 'audio/webm' }));
+        };
+        rec.start(1000); t0 = Date.now(); seguir.disabled = true;
+        b.classList.add('gravando'); b.innerHTML = '■ Parar e transcrever';
+        tim = setInterval(function () {
+          var s = Math.floor((Date.now() - t0) / 1000);
+          st.textContent = 'Gravando… ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + ' (até 5 min)';
+          if (s >= 300) rec.stop();
+        }, 500);
+      }).catch(function () {
+        st.textContent = 'Não consegui acessar o microfone. Libere o microfone no navegador ou escreva a resposta.';
+      });
+    };
+    function envia(blob) {
+      if (blob.size < 1500) { st.textContent = 'O áudio ficou curto demais. Tente de novo.'; return; }
+      b.disabled = true; st.textContent = 'Transcrevendo o seu áudio… leva alguns segundos. Pode esperar aqui.';
+      fetch(API_AUDIO, { method: 'POST', headers: { 'Content-Type': blob.type || 'audio/webm' }, body: blob })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          b.disabled = false;
+          if (!j.ok || !j.texto) { st.textContent = j.motivo === 'limite' ? 'Muitos áudios em pouco tempo. Espere um pouco ou escreva a resposta.' : 'Não consegui entender o áudio. Tente de novo ou escreva.'; return; }
+          var noCampo = document.body.contains(campo);
+          var atual = noCampo ? campo.value.trim() : String(est.r[p.id] || '').trim();
+          var novo = atual ? atual + '\n\n' + j.texto : j.texto;
+          if (noCampo) { campo.value = novo; st.textContent = 'Pronto! Confira o texto e ajuste o que precisar.'; }
+          else { est.r[p.id] = novo; guarda(); parcial(); }
+        })
+        .catch(function () { b.disabled = false; st.textContent = 'Não consegui enviar o áudio. Confira a internet e tente de novo.'; });
+    }
   }
   function proximoIndice() {
     var p = passos[est.i];

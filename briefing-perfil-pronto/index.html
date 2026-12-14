@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../formularios-base/form.css?v=2">
+<link rel="stylesheet" href="../formularios-base/form.css?v=3">
 </head>
 <body class="escuro">
 <div class="barra"><i></i></div>
@@ -28,18 +28,19 @@
 <script>
 window.FORM = {
   id: 'perfil-pronto',
+  audio: true,
   identificacao: ['email', 'instagram'],
   passos: [
     { id: 'capa_inicio', tipo: 'capa', rotulo: 'Briefing do Perfil Pronto', bloco: 'Boas-vindas',
       titulo: 'Agora eu quero <em>conhecer você</em>.',
-      apoio: 'Suas respostas são a base de tudo o que vou criar para o seu perfil: bio, posts de apresentação, conteúdos e calendário.\n\nSão 6 blocos curtos. Responda com calma e do seu jeito, como se estivesse conversando comigo. Se precisar parar, suas respostas ficam guardadas neste aparelho e você continua depois.',
+      apoio: 'Suas respostas são a base de tudo o que vou criar para o seu perfil: bio, posts de apresentação, conteúdos e calendário.\n\nSão 6 blocos curtos. Responda com calma e do seu jeito, como se estivesse conversando comigo. Se preferir, responda por áudio: é só gravar que eu transformo em texto. Se precisar parar, suas respostas ficam guardadas e você continua depois.',
       botao: 'Começar' },
 
     { id: 'email', tipo: 'email', obrigatoria: true, prefill: 'email', rotulo: 'Antes de começar',
       titulo: 'Qual é o e-mail que você usou na compra?',
       apoio: 'É por ele que eu ligo as suas respostas à sua compra.', placeholder: 'seuemail@exemplo.com' },
     { id: 'instagram', tipo: 'instagram', obrigatoria: true, prefill: 'instagram', rotulo: 'Antes de começar',
-      titulo: 'E qual é o @ do Instagram que vamos trabalhar?' },
+      titulo: 'E qual é o @ do Instagram que vamos trabalhar?', recuperar: true },
 
     { id: 'bloco1', tipo: 'capa', bloco: 'Bloco 1 de 6', rotulo: 'Bloco 1 de 6', titulo: 'Quero <em>conhecer você!</em>', botao: 'Só se for agora!' },
     { id: 'apresentacao', tipo: 'texto', rotulo: 'Bloco 1 · Quero conhecer você',
@@ -142,6 +143,6 @@ window.FORM = {
   }
 };
 </script>
-<script src="../formularios-base/form.js?v=2"></script>
+<script src="../formularios-base/form.js?v=3"></script>
 </body>
 </html>
