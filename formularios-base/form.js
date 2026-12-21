@@ -75,7 +75,7 @@
     'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'yahoo.con': 'yahoo.com', 'icloud.con': 'icloud.com' };
   function valida(p, v) {
     var vazio = v == null || String(v).trim() === '';
-    if (vazio) return p.obrigatoria ? (p.tipo === 'escolha' ? 'Escolha uma opção para continuar.' : 'Essa resposta é obrigatória.') : '';
+    if (vazio) return p.obrigatoria ? (p.tipo === 'escolha' || p.tipo === 'varias' ? 'Escolha uma opção para continuar.' : 'Essa resposta é obrigatória.') : '';
     if (p.tipo === 'email') {
       v = String(v).trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v)) return 'Confira o e-mail: parece que falta alguma coisa.';
@@ -184,10 +184,15 @@
     h += '<h2>' + p.titulo + (p.obrigatoria ? '' : '<span class="opcional">(opcional)</span>') + '</h2>';
     if (p.apoio) h += '<p class="apoio">' + p.apoio + '</p>';
     var v = est.r[p.id];
-    if (p.tipo === 'escolha') {
-      h += '<div class="opcoes">' + p.opcoes.map(function (o, k) {
-        return '<button type="button" class="opcao' + (v === o ? ' marcada' : '') + '" data-v="' + k + '"><span class="tecla">' + String.fromCharCode(65 + k) + '</span><span>' + o + '</span></button>';
+    if (p.tipo === 'escolha' || p.tipo === 'varias') {
+      var marc = p.tipo === 'varias' ? String(v || '').split(' | ') : [v];
+      h += (p.tipo === 'varias' ? '<p class="dica">Pode marcar mais de uma.</p>' : '') + '<div class="opcoes">' + p.opcoes.map(function (o, k) {
+        return '<button type="button" class="opcao' + (marc.indexOf(o) >= 0 ? ' marcada' : '') + '" data-v="' + k + '"><span class="tecla">' + String.fromCharCode(65 + k) + '</span><span>' + o + '</span></button>';
       }).join('') + '</div>';
+      if (p.outro) {
+        var ov = marc.filter(function (x) { return x && x.indexOf('Outro: ') === 0; })[0];
+        h += '<input class="campo outro" id="outro" type="text" autocomplete="off" placeholder="' + (p.tipo === 'varias' ? 'Outro? Escreva aqui' : 'Outro? Escreva aqui e aperte OK') + '" value="' + (ov ? ov.slice(7).replace(/"/g, '&quot;') : '') + '">';
+      }
     } else if (p.tipo === 'texto') {
       h += '<textarea class="campo" id="campo" placeholder="' + (p.placeholder || (F.audio ? 'Escreva aqui ou responda por áudio…' : 'Escreva aqui…')) + '"></textarea>';
       if (F.audio) h += '<div class="audio"><button type="button" class="btn-audio" id="gravar">🎙️ Responder por áudio</button><span class="audio-status" id="audio-status"></span></div>';
@@ -200,7 +205,7 @@
         '" autocomplete="' + ac + '" placeholder="' + (p.placeholder || '') + '">';
     }
     h += '<div class="erro" id="erro"></div>';
-    if (p.tipo !== 'escolha') {
+    if (p.tipo !== 'escolha' || p.outro) {
       h += '<div class="acoes"><button class="btn" id="seguir">' + (p.botao || (proximoIndice() < 0 ? 'Enviar respostas' : 'OK')) + ' →</button>' +
         '<span class="dica teclado">' + (p.tipo === 'texto' ? 'Ctrl + Enter para seguir' : 'ou aperte Enter') + '</span></div>';
     }
@@ -213,7 +218,23 @@
       if (!('ontouchstart' in window)) setTimeout(function () { campo.focus(); }, 60);
       document.getElementById('seguir').onclick = function () { responde(campo.value); };
       if (F.audio && p.tipo === 'texto') ligaAudio(p, campo);
+    } else if (p.tipo === 'varias') {
+      var junta = function () {
+        var sel = [];
+        Array.prototype.forEach.call(document.querySelectorAll('.opcao.marcada'), function (x) { sel.push(p.opcoes[+x.dataset.v]); });
+        var o = document.getElementById('outro'); if (o && o.value.trim()) sel.push('Outro: ' + o.value.trim());
+        return sel.join(' | ');
+      };
+      Array.prototype.forEach.call(document.querySelectorAll('.opcao'), function (b) {
+        b.onclick = function () { b.classList.toggle('marcada'); document.getElementById('erro').textContent = ''; };
+      });
+      document.getElementById('seguir').onclick = function () { responde(junta()); };
     } else {
+      if (p.outro) document.getElementById('seguir').onclick = function () {
+        var o = document.getElementById('outro').value.trim();
+        if (o) return responde('Outro: ' + o);
+        var m = document.querySelector('.opcao.marcada'); responde(m ? p.opcoes[+m.dataset.v] : '');
+      };
       Array.prototype.forEach.call(document.querySelectorAll('.opcao'), function (b) {
         b.onclick = function () {
           Array.prototype.forEach.call(document.querySelectorAll('.opcao'), function (x) { x.classList.remove('marcada'); });
@@ -364,7 +385,7 @@
     if (e.key === 'Enter') {
       if (p.tipo === 'texto' && !(e.ctrlKey || e.metaKey)) return;
       var s = document.getElementById('seguir'); if (s) { e.preventDefault(); s.click(); }
-    } else if (p.tipo === 'escolha' && /^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey) {
+    } else if ((p.tipo === 'escolha' || p.tipo === 'varias') && document.activeElement && document.activeElement.id !== 'outro' && /^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey) {
       var b = document.querySelector('.opcao[data-v="' + (e.key.toLowerCase().charCodeAt(0) - 97) + '"]'); if (b) b.click();
     }
   });

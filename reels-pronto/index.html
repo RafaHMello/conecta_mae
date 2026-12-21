@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Reels Pronto | Raissa Arruda</title>
+<meta name="description" content="Conte sobre você, quem te assiste e o que você tem para gravar, para a Raissa montar a sua lista de Reels.">
+<meta property="og:title" content="Reels Pronto">
+<meta property="og:description" content="Conte sobre você, quem te assiste e o que você tem para gravar, para a Raissa montar a sua lista de Reels.">
+<meta name="theme-color" content="#0B0A0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../formularios-base/form.css?v=4">
+</head>
+<body class="escuro">
+<div class="barra"><i></i></div>
+<header class="topo sempre-escuro">
+  <div class="marca"><img class="logo" src="../formularios-base/logo-topo.png" alt="Perfil Pronto"></div>
+  <div class="cont"></div>
+</header>
+<main id="form" aria-live="polite"></main>
+<footer class="rodape">
+  <button class="navbtn" id="voltar" hidden>← Voltar</button>
+  <span class="salvo" id="salvo"></span>
+</footer>
+<script>
+window.FORM = {
+  id: 'reels-pronto',
+  audio: true,
+  identificacao: ['email', 'instagram', 'whatsapp'],
+  passos: [
+    { id: 'capa_inicio', tipo: 'capa', rotulo: 'Reels Pronto', bloco: 'Boas-vindas',
+      titulo: 'Reels Pronto: <em>me conta tudo</em>.',
+      apoio: 'Quanto mais você me contar, mais os seus Reels vão parecer com você, e mais gente vai se ver neles.\n\nPode escrever do jeito que você fala, ou responder por áudio: é só gravar que eu transformo em texto. São 5 partes, e quase tudo é opcional. Se precisar parar, suas respostas ficam guardadas neste aparelho.\n\nSua lista chega em até 3 dias úteis.',
+      botao: 'Começar' },
+
+    { id: 'parte1', tipo: 'capa', bloco: 'Parte 1 de 5', rotulo: 'Parte 1 de 5', titulo: 'Seus <em>dados</em>', botao: 'Vamos lá' },
+    { id: 'nome', tipo: 'curto', obrigatoria: true, autocomplete: 'given-name', rotulo: 'Parte 1 · Seus dados', titulo: 'Qual é o seu nome?' },
+    { id: 'whatsapp', tipo: 'tel', obrigatoria: true, rotulo: 'Parte 1 · Seus dados', titulo: 'Seu WhatsApp com DDD' },
+    { id: 'email', tipo: 'email', obrigatoria: true, rotulo: 'Parte 1 · Seus dados', titulo: 'Seu e-mail', apoio: 'De preferência o mesmo que você usou na compra.', placeholder: 'seuemail@exemplo.com' },
+    { id: 'instagram', tipo: 'instagram', obrigatoria: true, rotulo: 'Parte 1 · Seus dados', titulo: 'Qual é o @ do seu Instagram?' },
+    { id: 'seguidores', tipo: 'escolha', rotulo: 'Parte 1 · Seus dados', titulo: 'Quantos seguidores você tem hoje?',
+      opcoes: ['Até 1 mil', 'De 1 a 5 mil', 'De 5 a 20 mil', 'De 20 a 100 mil', 'Mais de 100 mil'] },
+    { id: 'receber_em', tipo: 'escolha', obrigatoria: true, rotulo: 'Parte 1 · Seus dados', titulo: 'Onde você quer receber a sua lista?', opcoes: ['WhatsApp', 'E-mail'] },
+
+    { id: 'parte2', tipo: 'capa', bloco: 'Parte 2 de 5', rotulo: 'Parte 2 de 5', titulo: 'Você e o <em>seu trabalho</em>', botao: 'Bora' },
+    { id: 'perfil_tipo', tipo: 'escolha', outro: true, rotulo: 'Parte 2 · Você e o seu trabalho', titulo: 'O que melhor descreve você?',
+      opcoes: ['Vendo serviço', 'Vendo produto', 'Sou influencer ou criadora de conteúdo'] },
+    { id: 'o_que_faz', tipo: 'texto', rotulo: 'Parte 2 · Você e o seu trabalho', titulo: 'O que você faz, ou sobre o que você fala?',
+      apoio: 'Me explica como se eu fosse uma amiga que não entende nada do assunto.' },
+    { id: 'o_que_vende', tipo: 'texto', rotulo: 'Parte 2 · Você e o seu trabalho', titulo: 'O que você vende, como funciona e quanto custa?',
+      apoio: 'Se você é influencer e não vende nada seu, pode pular.' },
+    { id: 'resultado', tipo: 'texto', rotulo: 'Parte 2 · Você e o seu trabalho', titulo: 'Qual é o resultado que você entrega?',
+      apoio: 'O que muda na vida de quem compra de você ou te acompanha?' },
+    { id: 'historia_cliente', tipo: 'texto', rotulo: 'Parte 2 · Você e o seu trabalho', titulo: 'Me conta uma história de cliente ou seguidora que te marcou.',
+      apoio: 'Como ela chegou, como ela estava e como ficou?' },
+    { id: 'como_comecou', tipo: 'texto', rotulo: 'Parte 2 · Você e o seu trabalho', titulo: 'Como você começou nisso?',
+      apoio: 'Teve alguma virada na sua vida que te trouxe até aqui?' },
+    { id: 'maior_erro', tipo: 'texto', rotulo: 'Parte 2 · Você e o seu trabalho', titulo: 'Qual foi o maior erro que você já cometeu no trabalho, ou na vida, e que hoje te faz rir?' },
+    { id: 'irrita', tipo: 'texto', obrigatoria: true, rotulo: 'Parte 2 · Você e o seu trabalho', titulo: 'O que te IRRITA no seu nicho?',
+      apoio: 'Aquela coisa que todo mundo fala ou faz e você discorda.\n\n<i>Exemplo: "Odeio quando dizem que bebê que chora é manha."</i>' },
+    { id: 'mito', tipo: 'texto', rotulo: 'Parte 2 · Você e o seu trabalho', titulo: 'Qual mito do seu assunto você mais tem vontade de derrubar?' },
+
+    { id: 'parte3', tipo: 'capa', bloco: 'Parte 3 de 5', rotulo: 'Parte 3 de 5', titulo: 'Quem <em>te assiste</em>', botao: 'Continuar' },
+    { id: 'quem_acompanha', tipo: 'texto', rotulo: 'Parte 3 · Quem te assiste', titulo: 'Quem é a pessoa que te acompanha ou compra de você?',
+      apoio: 'Idade, momento de vida, rotina.' },
+    { id: 'dia_comum', tipo: 'texto', rotulo: 'Parte 3 · Quem te assiste', titulo: 'Como é um dia comum dessa pessoa, do acordar ao dormir?' },
+    { id: 'frases_dela', tipo: 'texto', obrigatoria: true, rotulo: 'Parte 3 · Quem te assiste', titulo: 'Quais frases ela fala para você, ou que você imagina ela falando sozinha?',
+      apoio: '<i>Exemplo: "Já tentei de tudo", "Não tenho tempo nem pra tomar banho".</i>' },
+    { id: 'tira_sono', tipo: 'texto', rotulo: 'Parte 3 · Quem te assiste', titulo: 'O que tira o sono dela? Qual é a maior preocupação?' },
+    { id: 'vergonha', tipo: 'texto', rotulo: 'Parte 3 · Quem te assiste', titulo: 'O que ela mais quer, mas tem vergonha de admitir?' },
+    { id: 'situacoes_caoticas', tipo: 'texto', obrigatoria: true, rotulo: 'Parte 3 · Quem te assiste', titulo: 'Que situações engraçadas ou caóticas só quem vive o que ela vive entende?',
+      apoio: '<i>Exemplo: "Esconder chocolate no armário dos produtos de limpeza".</i>' },
+    { id: 'ja_tentou', tipo: 'texto', rotulo: 'Parte 3 · Quem te assiste', titulo: 'O que ela já tentou antes de chegar em você, e por que não deu certo?' },
+    { id: 'mandaria_para', tipo: 'varias', outro: true, rotulo: 'Parte 3 · Quem te assiste', titulo: 'Ela mandaria um Reels seu para quem?',
+      opcoes: ['Amiga', 'Marido', 'Mãe', 'Grupo do trabalho', 'Grupo da família'] },
+
+    { id: 'parte4', tipo: 'capa', bloco: 'Parte 4 de 5', rotulo: 'Parte 4 de 5', titulo: 'O que você tem <em>para gravar</em>', botao: 'Continuar' },
+    { id: 'situacoes_rotina', tipo: 'texto', obrigatoria: true, rotulo: 'Parte 4 · O que você tem para gravar', titulo: 'Conta 3 situações engraçadas, caóticas ou marcantes da sua rotina.',
+      apoio: 'Foi uma cena assim, no brinquedo do parque, que virou o Reels de mais de 700 mil visualizações.' },
+    { id: 'quem_aparece', tipo: 'varias', outro: true, rotulo: 'Parte 4 · O que você tem para gravar', titulo: 'Quem pode aparecer nos seus vídeos?',
+      opcoes: ['Só eu', 'Marido ou parceiro', 'Filhos', 'Mãe ou família', 'Pet', 'Equipe', 'Clientes, com autorização', 'Ninguém'] },
+    { id: 'onde_grava', tipo: 'varias', outro: true, rotulo: 'Parte 4 · O que você tem para gravar', titulo: 'Onde você costuma estar quando dá para gravar?',
+      opcoes: ['Casa', 'Trabalho', 'Carro', 'Rua', 'Cozinha', 'Academia', 'Com os filhos'] },
+    { id: 'no_video', tipo: 'escolha', rotulo: 'Parte 4 · O que você tem para gravar', titulo: 'Como você se sente no vídeo?',
+      opcoes: ['Falo com a câmera tranquila', 'Prefiro só cena e texto na tela', 'Gosto de trend e meme', 'Ainda tenho vergonha'] },
+    { id: 'jeito_falar', tipo: 'escolha', rotulo: 'Parte 4 · O que você tem para gravar', titulo: 'Qual é o seu jeito de falar?',
+      opcoes: ['Engraçado', 'Acolhedor', 'Direto e firme', 'Ácido', 'Uma mistura'] },
+    { id: 'bordoes', tipo: 'texto', rotulo: 'Parte 4 · O que você tem para gravar', titulo: 'Tem expressões, gírias ou bordões que você usa sempre?',
+      apoio: '<i>Exemplo: "NAM, minha querida".</i>' },
+    { id: 'tempo_gravar', tipo: 'escolha', rotulo: 'Parte 4 · O que você tem para gravar', titulo: 'Quanto tempo por semana você consegue gravar?',
+      opcoes: ['Menos de 30 min', 'De 30 min a 1h', 'De 1 a 2h', 'Mais de 2h'] },
+
+    { id: 'parte5', tipo: 'capa', bloco: 'Parte 5 de 5', rotulo: 'Parte 5 de 5 · a última!', titulo: 'O que <em>já funcionou</em>', botao: 'Última parte' },
+    { id: 'reels_deu_certo', tipo: 'texto', rotulo: 'Parte 5 · O que já funcionou', titulo: 'Cola o link do seu Reels que mais deu certo. Por que você acha que ele funcionou?' },
+    { id: 'reels_ninguem_viu', tipo: 'texto', rotulo: 'Parte 5 · O que já funcionou', titulo: 'Cola o link de um Reels seu que você amou e ninguém viu.' },
+    { id: 'perfis_admira', tipo: 'texto', rotulo: 'Parte 5 · O que já funcionou', titulo: 'Quais perfis você admira, do seu nicho ou fora dele?' },
+    { id: 'reels_queria_ter_feito', tipo: 'texto', rotulo: 'Parte 5 · O que já funcionou', titulo: 'Cola o link de um Reels de outra pessoa que você queria ter feito.' },
+    { id: 'objetivo', tipo: 'varias', rotulo: 'Parte 5 · O que já funcionou', titulo: 'O que você quer que esses Reels tragam?',
+      opcoes: ['Clientes e vendas', 'Seguidores', 'Compartilhamentos', 'Parcerias e publis'] },
+    { id: 'nao_pode', tipo: 'texto', rotulo: 'Parte 5 · O que já funcionou', titulo: 'Tem algum assunto, pessoa ou situação que NÃO pode aparecer?' }
+  ],
+  finais: {
+    padrao: { rotulo: 'Respostas enviadas', titulo: 'Recebi tudo!',
+      html: '<p class="apoio">Agora é comigo. Em até 3 dias úteis a sua lista com 30 Reels chega no lugar que você escolheu.</p>' }
+  }
+};
+</script>
+<script src="../formularios-base/form.js?v=5"></script>
+</body>
+</html>
