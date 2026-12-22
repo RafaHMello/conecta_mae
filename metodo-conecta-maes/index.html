@@ -1206,5 +1206,39 @@ var VSL = {
   });
 })();
 </script>
+<dialog id="ckDados" style="max-width:440px;width:92%;border:0;border-radius:20px;padding:24px;font-family:Inter,sans-serif">
+  <form method="dialog" id="ckForm" style="display:grid;gap:10px">
+    <h3 style="font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:0">Falta só um passo</h3>
+    <p style="margin:0;color:#5E545A;font-size:.95rem">Seus dados já vão preenchidos para o pagamento.</p>
+    <input id="ckNome" autocomplete="name" placeholder="Seu nome" required style="padding:13px;border:1.5px solid #F3DEE7;border-radius:12px;font:inherit">
+    <input id="ckEmail" type="email" autocomplete="email" placeholder="Seu e-mail" required style="padding:13px;border:1.5px solid #F3DEE7;border-radius:12px;font:inherit">
+    <input id="ckZap" type="tel" autocomplete="tel" placeholder="WhatsApp com DDD" required style="padding:13px;border:1.5px solid #F3DEE7;border-radius:12px;font:inherit">
+    <input id="ckIg" placeholder="@ do seu Instagram" style="padding:13px;border:1.5px solid #F3DEE7;border-radius:12px;font:inherit">
+    <span id="ckErro" style="color:#B3261E;font-size:.85rem"></span>
+    <button type="submit" class="btn" style="width:100%">Ir para o pagamento</button>
+  </form>
+</dialog>
+<script>
+/* Antes do checkout: guarda nome, e-mail e WhatsApp para a Raissa recuperar quem não comprou, e preenche o checkout da Cakto. */
+(function () {
+  var dlg = document.getElementById('ckDados'); if (!dlg || !dlg.showModal) return;
+  var alvo = null, sessao = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }));
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); alvo = a.href; dlg.showModal(); });
+  });
+  document.getElementById('ckForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var g = function (id) { return document.getElementById(id).value.trim(); };
+    var nome = g('ckNome'), email = g('ckEmail'), zap = g('ckZap').replace(/\D/g, ''), ig = g('ckIg').replace(/^@?/, '@');
+    if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || zap.length < 10) { document.getElementById('ckErro').textContent = 'Preencha nome, e-mail e WhatsApp com DDD.'; return; }
+    var utm = {}; try { utm = JSON.parse(sessionStorage.getItem('pp_utm') || '{}') || {}; } catch (x) {}
+    var u = new URL(alvo); u.searchParams.set('name', nome); u.searchParams.set('email', email); u.searchParams.set('phone', zap);
+    var foi = false, seguir = function () { if (!foi) { foi = true; location.href = u.toString(); } };
+    fetch('https://mcp.dtmcrm.com.br/perfilpronto/checkout-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ produto: 'perfil-pronto', sessao: sessao, nome: nome, email: email, whatsapp: zap, instagram: ig === '@' ? '' : ig, utm: utm, pagina: location.href }) }).then(seguir, seguir);
+    setTimeout(seguir, 2500);
+  });
+})();
+</script>
 </body>
 </html>
