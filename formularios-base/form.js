@@ -97,7 +97,33 @@
 
   // ---------- envio ----------
   var timerParcial = null, enviando = false;
-  function temIdentificacao() { return (F.identificacao || []).some(function (k) { return est.r[k]; }); }
+  // Formulário de produto pago (F.exigeCompra): só segue quem usar o e-mail da compra.
+  function compraOk() { return !F.exigeCompra || (est.r.email && est.compra === est.r.email); }
+  function temIdentificacao() { return compraOk() && (F.identificacao || []).some(function (k) { return est.r[k]; }); }
+  var API_COMPRA = API + '/compra';
+  function confereCompra(seguir) {
+    tela('<div class="rotulo">Só um instante</div><h2>Conferindo a sua compra…</h2>');
+    fetch(API_COMPRA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ formulario: F.id, email: est.r.email }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error('erro');
+        if (j.comprou) { est.compra = est.r.email; guarda(); return seguir(); }
+        delete est.compra; guarda();
+        document.body.classList.remove('escuro');
+        elVoltar.hidden = true; if (elSalvo) elSalvo.textContent = '';
+        tela('<div class="rotulo">Acesso só para quem comprou</div><h2>Não encontramos uma compra com este e-mail</h2>' +
+          '<p class="apoio">Você digitou <b>' + est.r.email.replace(/</g, '') + '</b>. Para responder, use exatamente o mesmo e-mail que você colocou na hora da compra' +
+          (F.produto ? ' do ' + F.produto : '') + '. Ele está no e-mail de confirmação que você recebeu.</p>' +
+          '<div class="acoes"><button class="btn" id="outro-email">Usar outro e-mail</button></div>');
+        document.getElementById('outro-email').onclick = function () { est.i = porId.email._i; delete est.r.email; guarda(); mostraPasso(true); };
+      })
+      .catch(function () {
+        tela('<div class="rotulo">Ops</div><h2>Não conseguimos conferir a sua compra agora</h2>' +
+          '<p class="apoio">Confira a sua internet e tente de novo em instantes.</p>' +
+          '<div class="acoes"><button class="btn" id="tentar">Tentar de novo</button></div>');
+        document.getElementById('tentar').onclick = function () { confereCompra(seguir); };
+      });
+  }
   function corpo(completo) {
     return JSON.stringify({ formulario: F.id, sessao: est.sessao, completo: !!completo, respostas: est.r,
       utm: est.utm, pagina: location.origin + location.pathname, inicio: est.inicio, passo: passos[est.i] && passos[est.i].id });
@@ -151,6 +177,8 @@
     elVoltar.hidden = !est.hist.length;
   }
   function mostraPasso(volta) {
+    // Sem compra conferida, ninguém passa da pergunta do e-mail (nem retomando pelo aparelho).
+    if (F.exigeCompra && porId.email && est.i > porId.email._i && !compraOk()) { est.i = porId.email._i; est.hist = []; }
     var p = passos[est.i];
     progresso();
     var h = '';
@@ -248,6 +276,7 @@
     }
     var v = limpa(p, valor);
     if (v === '' || v == null) delete est.r[p.id]; else est.r[p.id] = v;
+    if (F.exigeCompra && p.id === 'email' && est.compra !== v) return confereCompra(function () { if (p.recuperar) return recupera(avanca); avanca(); });
     if (p.recuperar) return recupera(avanca);
     avanca();
   }
@@ -356,7 +385,7 @@
     var j = proximoIndice();
     // Respostas de perguntas que deixaram de valer (ex.: mudou o "Não" para "Sim") são apagadas.
     passos.forEach(function (q) { if (q.mostrarSe && !q.mostrarSe(est.r)) delete est.r[q.id]; });
-    if (j < 0) { guarda(); enviaFinal(F.escolheFinal ? F.escolheFinal(est.r) : 'padrao'); return; }
+    if (j < 0) { guarda(); if (!compraOk()) { est.i = porId.email._i; mostraPasso(); return; } enviaFinal(F.escolheFinal ? F.escolheFinal(est.r) : 'padrao'); return; }
     est.hist.push(est.i); est.i = j; guarda();
     if (elSalvo) elSalvo.textContent = 'Respostas guardadas neste aparelho';
     parcial();

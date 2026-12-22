@@ -32,6 +32,8 @@
 <script>
 window.FORM = {
   id: 'reels-pronto',
+  exigeCompra: true,
+  produto: 'Reels Pronto',
   audio: true,
   identificacao: ['email', 'instagram', 'whatsapp'],
   passos: [
@@ -41,9 +43,9 @@ window.FORM = {
       botao: 'Começar' },
 
     { id: 'parte1', tipo: 'capa', bloco: 'Parte 1 de 5', rotulo: 'Parte 1 de 5', titulo: 'Seus <em>dados</em>', botao: 'Vamos lá' },
+    { id: 'email', tipo: 'email', obrigatoria: true, prefill: 'email', rotulo: 'Parte 1 · Seus dados', titulo: 'Qual é o e-mail que você usou na compra?', apoio: 'Precisa ser o mesmo e-mail que você colocou na compra. É por ele que a gente confere o seu acesso.', placeholder: 'seuemail@exemplo.com' },
     { id: 'nome', tipo: 'curto', obrigatoria: true, autocomplete: 'given-name', rotulo: 'Parte 1 · Seus dados', titulo: 'Qual é o seu nome?' },
     { id: 'whatsapp', tipo: 'tel', obrigatoria: true, rotulo: 'Parte 1 · Seus dados', titulo: 'Seu WhatsApp com DDD' },
-    { id: 'email', tipo: 'email', obrigatoria: true, rotulo: 'Parte 1 · Seus dados', titulo: 'Seu e-mail', apoio: 'De preferência o mesmo que você usou na compra.', placeholder: 'seuemail@exemplo.com' },
     { id: 'instagram', tipo: 'instagram', obrigatoria: true, rotulo: 'Parte 1 · Seus dados', titulo: 'Qual é o @ do seu Instagram?' },
     { id: 'seguidores', tipo: 'escolha', rotulo: 'Parte 1 · Seus dados', titulo: 'Quantos seguidores você tem hoje?',
       opcoes: ['Até 1 mil', 'De 1 a 5 mil', 'De 5 a 20 mil', 'De 20 a 100 mil', 'Mais de 100 mil'] },

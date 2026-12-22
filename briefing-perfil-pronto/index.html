@@ -32,6 +32,8 @@
 <script>
 window.FORM = {
   id: 'perfil-pronto',
+  exigeCompra: true,
+  produto: 'Perfil Pronto',
   audio: true,
   identificacao: ['email', 'instagram'],
   passos: [
@@ -42,7 +44,7 @@ window.FORM = {
 
     { id: 'email', tipo: 'email', obrigatoria: true, prefill: 'email', rotulo: 'Antes de começar',
       titulo: 'Qual é o e-mail que você usou na compra?',
-      apoio: 'É por ele que eu ligo as suas respostas à sua compra.', placeholder: 'seuemail@exemplo.com' },
+      apoio: 'Precisa ser o mesmo e-mail que você colocou na compra. É por ele que a gente confere o seu acesso.', placeholder: 'seuemail@exemplo.com' },
     { id: 'instagram', tipo: 'instagram', obrigatoria: true, prefill: 'instagram', rotulo: 'Antes de começar',
       titulo: 'E qual é o @ do Instagram que vamos trabalhar?', recuperar: true },
 
