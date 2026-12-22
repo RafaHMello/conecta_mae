@@ -50,14 +50,8 @@
     });
   })();
 
-  // ---------- pixel (só no domínio de produção e só se o formulário pedir) ----------
-  if (F.pixel && PRODUCAO) {
-    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
-      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
-      t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', F.pixel); fbq('track', 'PageView');
-  }
-  function px(ev, dados, custom) { if (window.fbq && F.pixel && PRODUCAO) fbq(custom ? 'trackCustom' : 'track', ev, dados || {}); }
+  // ---------- eventos para o GTM (o pixel da Meta vem pelo GTM-P4KNCV7W) ----------
+  function px(ev, dados) { if (!PRODUCAO) return; window.dataLayer = window.dataLayer || []; dataLayer.push(Object.assign({ event: String(ev).replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase() }, dados || {})); }
 
   // ---------- validação ----------
   function soDigitos(v) { return String(v || '').replace(/\D/g, ''); }

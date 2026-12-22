@@ -1,26 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P4KNCV7W"></script>
+<!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<!-- Meta Pixel | Mãe do Conteúdo -->
+<!-- Eventos para o GTM (o pixel da Meta agora vem pelo GTM-P4KNCV7W) -->
 <script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '783977150128056');
-fbq('track', 'PageView');
-fbq('track', 'ViewContent', {content_name: 'Perfil Pronto', value: 997, currency: 'BRL'});
+window.dataLayer=window.dataLayer||[];
+dataLayer.push({event:'view_content',content_name:'Perfil Pronto',value:997,currency:'BRL'});
 document.addEventListener('click', function(e){
   var a = e.target.closest('a[href*="pay.cakto.com.br"]');
-  if (a) fbq('track', 'InitiateCheckout', {content_name: 'Perfil Pronto', value: 997, currency: 'BRL'});
+  if (a) dataLayer.push({event:'initiate_checkout',content_name:'Perfil Pronto',value:997,currency:'BRL'});
 });
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=783977150128056&ev=PageView&noscript=1"/></noscript>
-<!-- End Meta Pixel -->
 <script>document.documentElement.className += ' js';</script>
 <title>PERFIL PRONTO · Método Conecta Mães | Raissa Arruda</title>
 <meta name="description" content="Eu faço por você. Bio, posts de apresentação e serviços, conteúdos, calendário e robô de conteúdo — prontos e personalizados para quem vende para mães.">
@@ -1138,7 +1133,7 @@ var VSL = {
         campo.focus();
         return;
       }
-      try { fbq('track', 'Lead', {content_name: 'Analise de perfil gratuita'}); } catch (err) {}
+      try { dataLayer.push({event:'lead',content_name:'Analise de perfil gratuita'}); } catch (err) {}
       var texto = 'Oi! Quero minha análise de perfil gratuita. Meu Instagram é @' + arroba;
       var url = 'https://wa.me/' + WHATS_ANALISE + '?text=' + encodeURIComponent(texto);
       janela.close();
@@ -1185,7 +1180,7 @@ var VSL = {
 /* Pixel: clique no WhatsApp de dúvidas vira Contact. */
 (function () {
   var d = document.querySelector('.wpp-duvida');
-  if (d) d.addEventListener('click', function () { try { fbq('track', 'Contact'); } catch (e) {} });
+  if (d) d.addEventListener('click', function () { try { dataLayer.push({event:'contact'}); } catch (e) {} });
   function mostra() { if (d) d.classList.toggle('on', window.scrollY > 900); }
   window.addEventListener('scroll', mostra, { passive: true }); mostra();
 })();
@@ -1233,6 +1228,7 @@ var VSL = {
     if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || zap.length < 10) { document.getElementById('ckErro').textContent = 'Preencha nome, e-mail e WhatsApp com DDD.'; return; }
     var utm = {}; try { utm = JSON.parse(sessionStorage.getItem('pp_utm') || '{}') || {}; } catch (x) {}
     var u = new URL(alvo); u.searchParams.set('name', nome); u.searchParams.set('email', email); u.searchParams.set('phone', zap);
+    try { dataLayer.push({ event: 'lead', content_name: 'Perfil Pronto' }); } catch (e) {}
     var foi = false, seguir = function () { if (!foi) { foi = true; location.href = u.toString(); } };
     fetch('https://mcp.dtmcrm.com.br/perfilpronto/checkout-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
       body: JSON.stringify({ produto: 'perfil-pronto', sessao: sessao, nome: nome, email: email, whatsapp: zap, instagram: ig === '@' ? '' : ig, utm: utm, pagina: location.href }) }).then(seguir, seguir);
