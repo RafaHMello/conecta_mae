@@ -288,6 +288,25 @@ footer a{color:#E8D7E0}
 .btn-wpp{background:#25D366!important;box-shadow:0 10px 26px -12px rgba(37,211,102,.9)!important}
 .btn-wpp:hover{background:#1EB257!important}
 .analise-nota{font-size:.76rem!important;text-align:center;margin:12px 0 0!important}
+.analise{max-height:calc(100dvh - 32px);overflow:auto}
+.analise.larga{max-width:560px}
+.analise .passo{padding:26px 22px 22px;position:relative}
+.analise .passo[hidden]{display:none}
+.analise .btn-sec2{display:block;text-align:center;margin-top:10px;width:100%;background:none;border:0;color:var(--muted);font:600 .86rem 'Inter',sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
+.pp-card{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--blush)}
+.pp-foto{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:var(--line);display:flex;align-items:center;justify-content:center;font:700 1.4rem Fraunces,serif;color:var(--pink);overflow:hidden}
+.pp-card b{display:block;font-size:.98rem;line-height:1.25}
+.pp-card small{color:var(--muted);font-size:.82rem}
+.pp-num{font-size:.8rem;color:var(--muted);margin-top:4px}
+.pp-bio{white-space:pre-line;font-size:.86rem;color:var(--ink);margin:12px 2px 0}
+.pp-carregando{text-align:center;padding:40px 22px!important}
+.pp-roda{width:42px;height:42px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--pink);margin:0 auto 16px;animation:pp-gira 1s linear infinite}
+@keyframes pp-gira{to{transform:rotate(360deg)}}
+.pp-texto p{font-size:.97rem;color:var(--ink);line-height:1.6;margin:0 0 14px}
+.pp-selo{display:inline-block;font:700 .7rem 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);margin-bottom:6px}
+.pp-exemplo{background:#FFF3CD;color:#7A5B00;border-radius:8px;padding:8px 10px;font-size:.78rem!important;margin:0 0 12px!important}
+.pp-oferta{border-top:1.5px solid var(--line);margin-top:8px;padding-top:18px}
+.pp-oferta h3{margin:0 0 4px!important}
 .wpp-duvida{opacity:0;pointer-events:none;transition:opacity .2s}
 .wpp-duvida.on{opacity:1;pointer-events:auto}
 .wpp-duvida{position:fixed;right:16px;bottom:88px;z-index:49;width:52px;height:52px;border-radius:50%;background:#25D366;
@@ -882,28 +901,66 @@ footer a{color:#E8D7E0}
 </div><!-- /#conteudo -->
 
 <dialog class="analise" id="analise" aria-labelledby="analiseTitulo">
-  <form id="analiseForm" novalidate>
-    <button type="button" class="analise-fechar" id="analiseFechar" aria-label="Fechar">×</button>
+  <button type="button" class="analise-fechar" id="analiseFechar" aria-label="Fechar" style="z-index:2">×</button>
+
+  <!-- 1. Pede o @ -->
+  <form class="passo" id="analiseForm" novalidate>
     <div class="analise-quem">
       <img src="assets/raissa-mini.jpg" alt="" width="52" height="52">
       <div><b>Análise gratuita do seu perfil</b><small>Método Conecta Mães · Raissa Arruda</small></div>
     </div>
     <h3 id="analiseTitulo">Qual é o @ do seu Instagram?</h3>
-    <p>Você manda o seu @ no WhatsApp e recebe uma análise do seu perfil: o que já está bom e o que já dá para melhorar para a mãe entender e comprar.</p>
+    <p>Eu olho o seu perfil agora e te mostro, aqui mesmo, o que ele já tem de bom e o que já dá para melhorar para a mãe entender e comprar.</p>
     <label class="analise-campo">
       <span>@</span>
       <input type="text" id="analiseArroba" name="arroba" placeholder="seuperfil"
              autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text">
     </label>
     <div class="analise-erro" id="analiseErro" role="alert"></div>
-    <ol class="analise-passos">
-      <li><b>1</b> Digite o @</li>
-      <li><b>2</b> Envie a mensagem pronta no WhatsApp</li>
-      <li><b>3</b> Receba a sua análise</li>
-    </ol>
-    <button type="submit" class="btn btn-wpp">ENVIAR NO WHATSAPP</button>
-    <p class="analise-nota">Sem compromisso de compra · Atendimento de segunda a sexta, das 10h às 18h</p>
+    <button type="submit" class="btn">ANALISAR MEU PERFIL</button>
+    <p class="analise-nota">Gratuito e sem compromisso de compra · Perfil precisa estar aberto</p>
   </form>
+
+  <!-- 2. Confirma o perfil -->
+  <div class="passo" id="ppConfirma" hidden>
+    <h3>É esse o seu perfil?</h3>
+    <div class="pp-card">
+      <div class="pp-foto" id="ppFoto"></div>
+      <div><b id="ppNome"></b><small id="ppArroba"></small><div class="pp-num" id="ppNum"></div></div>
+    </div>
+    <div class="pp-bio" id="ppBio"></div>
+    <button type="button" class="btn" id="ppSim">SIM, VER MINHA ANÁLISE</button>
+    <button type="button" class="btn-sec2" id="ppOutro">Não é esse, digitar de novo</button>
+  </div>
+
+  <!-- 3. Carregando -->
+  <div class="passo pp-carregando" id="ppCarregando" hidden>
+    <div class="pp-roda"></div>
+    <h3 style="margin:0 0 6px" id="ppCarregaTitulo">Procurando o seu perfil...</h3>
+    <p id="ppCarregaTexto">Só um instante.</p>
+  </div>
+
+  <!-- 4. A análise + oferta -->
+  <div class="passo" id="ppResultado" hidden>
+    <span class="pp-selo">Prévia da análise · Método Conecta Mães</span>
+    <h3 id="ppResTitulo"></h3>
+    <p class="pp-exemplo" id="ppExemplo" hidden>Texto de exemplo: a análise de verdade aparece quando a IA for ligada.</p>
+    <div class="pp-texto" id="ppTexto"></div>
+    <div class="pp-oferta">
+      <h3>O Perfil Pronto arruma tudo isso por você</h3>
+      <p>Bio, posts de apresentação e de serviços, conteúdos e calendário prontos, entregues em 10 dias úteis.</p>
+      <a href="https://pay.cakto.com.br/buj9szs_1376429" class="btn" id="ppCompra">QUERO MEU PERFIL PRONTO</a>
+      <a href="https://wa.me/5583999310487" class="btn-sec2" id="ppEquipe" target="_blank" rel="noopener">Tenho dúvidas, quero falar com a equipe</a>
+    </div>
+  </div>
+
+  <!-- 5. Não abriu: segue pelo WhatsApp -->
+  <div class="passo" id="ppFalha" hidden>
+    <h3 id="ppFalhaTitulo">Não consegui abrir esse perfil por aqui</h3>
+    <p id="ppFalhaTexto"></p>
+    <a href="https://wa.me/5583999310487" class="btn btn-wpp" id="ppFalhaWhats" target="_blank" rel="noopener">PEDIR A ANÁLISE NO WHATSAPP</a>
+    <button type="button" class="btn-sec2" id="ppFalhaOutro">Digitar outro @</button>
+  </div>
 </dialog>
 
 <a class="wpp-duvida" href="https://wa.me/5583999310487?text=Oi!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Perfil%20Pronto" target="_blank" rel="noopener" aria-label="Tirar dúvidas no WhatsApp">
@@ -1091,14 +1148,44 @@ var VSL = {
   window.addEventListener('resize', atualizaFlutuante);
   atualizaFlutuante();
 
-  /* Análise gratuita: antes de abrir o WhatsApp, pede o @ do Instagram e põe
-     na mensagem. O href dos botões continua sendo o link sem o @ -- é o que
-     abre se o script falhar ou o navegador não tiver <dialog>. */
+  /* Análise de perfil: a pessoa digita só o @, a página busca o perfil (servidor
+     perfilpronto-api na VPS da DTM), ela confirma e a análise aparece aqui mesmo, com o
+     checkout logo abaixo. Se o perfil não abrir (privado, inexistente) ou o servidor
+     falhar, segue pelo WhatsApp como antes. O href dos botões continua sendo o WhatsApp:
+     é o que abre se o script falhar ou o navegador não tiver <dialog>. */
   var WHATS_ANALISE = '5583999310487';
+  var API_PP = 'https://mcp.dtmcrm.com.br/perfilpronto';
   var janela = document.getElementById('analise');
   var campo = document.getElementById('analiseArroba');
   var erro = document.getElementById('analiseErro');
-
+  var passos = ['analiseForm', 'ppConfirma', 'ppCarregando', 'ppResultado', 'ppFalha'];
+  var atual = { u: '', perfil: null };
+  function $(id) { return document.getElementById(id); }
+  function mostra(id) {
+    passos.forEach(function (p) { $(p).hidden = p !== id; });
+    janela.classList.toggle('larga', id === 'ppResultado');
+    janela.scrollTop = 0;
+  }
+  function whatsLink(arroba, texto) {
+    var t = texto || ('Oi! Quero minha análise de perfil gratuita.' + (arroba ? ' Meu Instagram é @' + arroba : ''));
+    return 'https://wa.me/' + WHATS_ANALISE + '?text=' + encodeURIComponent(t);
+  }
+  function evento(ev, dados) { try { dados = dados || {}; dados.event = ev; dataLayer.push(dados); } catch (e) {} }
+  function utms() {
+    var q = new URLSearchParams(location.search), o = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) {
+      if (q.get(k)) o[k] = q.get(k).slice(0, 200);
+    });
+    return o;
+  }
+  function numero(n) {
+    if (n == null) return '';
+    return n >= 10000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace('.', ',') + ' mil' : Number(n).toLocaleString('pt-BR');
+  }
+  function primeiroNome(p) {
+    var n = (p.name || '').split(/[|\-–—·•,]/)[0].trim().split(/\s+/)[0] || '';
+    return /^[A-Za-zÀ-ÿ]{2,}$/.test(n) ? n : '';
+  }
   /* Aceita "@perfil", "perfil" ou o link do perfil colado inteiro. */
   function limpaArroba(v) {
     v = (v || '').trim();
@@ -1106,26 +1193,55 @@ var VSL = {
     if (link) v = link[1];
     return v.replace(/^@+/, '').replace(/\s+/g, '');
   }
+  function falha(motivo) {
+    var u = atual.u;
+    var textos = {
+      nao_encontrado: 'Isso acontece quando o perfil é privado ou quando o @ tem alguma letra diferente. Confere o @ ou manda para a equipe no WhatsApp que a análise sai por lá.',
+      limite: 'Você já pediu algumas análises agora. Manda para a equipe no WhatsApp que a gente continua por lá.',
+      indisponivel: 'Tive um problema para olhar o seu perfil agora. Manda para a equipe no WhatsApp que a análise sai por lá.'
+    };
+    $('ppFalhaTitulo').textContent = motivo === 'nao_encontrado' ? 'Não consegui abrir @' + u + ' por aqui' : 'Vamos continuar pelo WhatsApp';
+    $('ppFalhaTexto').textContent = textos[motivo] || textos.indisponivel;
+    $('ppFalhaWhats').href = whatsLink(u);
+    mostra('ppFalha');
+  }
+  function preencheCard(p) {
+    var foto = $('ppFoto');
+    foto.innerHTML = '';
+    var inicial = (p.name || p.username || '?').charAt(0).toUpperCase();
+    if (p.profile_picture_url) {
+      var img = document.createElement('img');
+      img.className = 'pp-foto'; img.alt = ''; img.referrerPolicy = 'no-referrer';
+      img.src = p.profile_picture_url;
+      img.onerror = function () { foto.textContent = inicial; };
+      foto.appendChild(img);
+    } else foto.textContent = inicial;
+    $('ppNome').textContent = p.name || p.username;
+    $('ppArroba').textContent = '@' + p.username;
+    $('ppNum').textContent = numero(p.followers_count) + ' seguidores · ' + numero(p.media_count) + ' publicações';
+    $('ppBio').textContent = p.biography || '';
+  }
 
-  if (janela && typeof janela.showModal === 'function') {
+  if (janela && typeof janela.showModal === 'function' && window.fetch) {
     document.querySelectorAll('.js-analise').forEach(function (botao) {
       botao.addEventListener('click', function (e) {
         e.preventDefault();
         erro.textContent = '';
+        mostra('analiseForm');
         janela.showModal();
         campo.focus();
       });
     });
-
-    document.getElementById('analiseFechar').addEventListener('click', function () {
-      janela.close();
-    });
-    /* Clique fora da caixa fecha. */
+    $('analiseFechar').addEventListener('click', function () { janela.close(); });
+    /* Clique fora da caixa fecha, menos enquanto a análise está sendo feita. */
     janela.addEventListener('click', function (e) {
-      if (e.target === janela) janela.close();
+      if (e.target === janela && $('ppCarregando').hidden) janela.close();
     });
+    function voltaAoArroba() { erro.textContent = ''; mostra('analiseForm'); campo.select(); campo.focus(); }
+    $('ppOutro').addEventListener('click', voltaAoArroba);
+    $('ppFalhaOutro').addEventListener('click', voltaAoArroba);
 
-    document.getElementById('analiseForm').addEventListener('submit', function (e) {
+    $('analiseForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var arroba = limpaArroba(campo.value);
       if (!/^[A-Za-z0-9._]{1,30}$/.test(arroba)) {
@@ -1133,14 +1249,54 @@ var VSL = {
         campo.focus();
         return;
       }
-      try { dataLayer.push({event:'lead',content_name:'Analise de perfil gratuita'}); } catch (err) {}
-      var texto = 'Oi! Quero minha análise de perfil gratuita. Meu Instagram é @' + arroba;
-      var url = 'https://wa.me/' + WHATS_ANALISE + '?text=' + encodeURIComponent(texto);
-      janela.close();
-      /* Sem 'noopener' no window.open: com ele o retorno é sempre null e não
-         daria para saber se o navegador bloqueou a aba. */
-      var aba = window.open(url, '_blank');
-      if (aba) aba.opener = null; else location.href = url;
+      atual.u = arroba.toLowerCase();
+      $('ppCarregaTitulo').textContent = 'Procurando @' + atual.u + '...';
+      $('ppCarregaTexto').textContent = 'Isso leva alguns segundos.';
+      mostra('ppCarregando');
+      fetch(API_PP + '/perfil?u=' + encodeURIComponent(atual.u))
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.ok) return falha(j.motivo);
+          atual.perfil = j.perfil;
+          preencheCard(j.perfil);
+          mostra('ppConfirma');
+          $('ppSim').focus();
+        })
+        .catch(function () { falha('indisponivel'); });
+    });
+
+    $('ppSim').addEventListener('click', function () {
+      evento('lead', { content_name: 'Analise de perfil gratuita' });
+      $('ppCarregaTitulo').textContent = 'Olhando o seu perfil...';
+      var frases = ['Lendo a sua bio...', 'Olhando a sua foto...', 'Descendo pelas últimas publicações...', 'Pensando na mãe que chega no seu perfil...', 'Escrevendo a sua análise...'];
+      var i = 0;
+      $('ppCarregaTexto').textContent = frases[0];
+      var giro = setInterval(function () { i = Math.min(i + 1, frases.length - 1); $('ppCarregaTexto').textContent = frases[i]; }, 4000);
+      mostra('ppCarregando');
+      fetch(API_PP + '/analise', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ u: atual.u, origem: location.pathname, utm: utms() })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          clearInterval(giro);
+          if (!j.ok) return falha(j.motivo);
+          var nome = primeiroNome(j.perfil || atual.perfil || {});
+          $('ppResTitulo').textContent = nome ? nome + ', olha o que eu vi no seu perfil' : 'Olha o que eu vi no seu perfil';
+          $('ppExemplo').hidden = !j.exemplo;
+          var caixa = $('ppTexto');
+          caixa.innerHTML = '';
+          j.texto.split(/\n\s*\n/).forEach(function (par) {
+            if (!par.trim()) return;
+            var p = document.createElement('p');
+            p.textContent = par.trim();
+            caixa.appendChild(p);
+          });
+          $('ppEquipe').href = whatsLink(atual.u, 'Oi! Vi a análise do meu perfil (@' + atual.u + ') e quero saber mais do Perfil Pronto.');
+          mostra('ppResultado');
+        })
+        .catch(function () { clearInterval(giro); falha('indisponivel'); });
     });
   }
 
